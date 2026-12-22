@@ -48,7 +48,7 @@ export default function Flexbox() {
         <div className="tool-controls" style={{ flex: 'none', width: 380, border: '1px solid #232330', borderRadius: 14, background: '#14141b', padding: 22 }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ font: '500 12.5px/1 Inter', color: '#9b9bab', marginBottom: 9 }}>flex-direction</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 }}>
+            <div className="preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 }}>
               {dirOptions.map(d => (
                 <OptionBtn key={d.val} active={direction === d.val} onClick={() => setDirection(d.val)}>
                   <span style={{ fontSize: 18 }}>{d.label}</span>
@@ -74,7 +74,7 @@ export default function Flexbox() {
 
           <div style={{ marginBottom: 20 }}>
             <div style={{ font: '500 12.5px/1 Inter', color: '#9b9bab', marginBottom: 9 }}>align-items</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 8 }}>
+            <div className="preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 8 }}>
               {alignOptions.map(a => (
                 <OptionBtn key={a} active={align === a} onClick={() => setAlign(a)}>
                   <div style={{ height: 32, display: 'flex', alignItems: a === 'stretch' ? 'stretch' : a, justifyContent: 'center', gap: 2, padding: '3px 0' }}>

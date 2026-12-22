@@ -61,7 +61,7 @@ export default function TextShadow() {
 
   return (
     <div style={{ width: '100%' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 10, marginBottom: 24 }}>
+      <div className="preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 10, marginBottom: 24 }}>
         {PRESETS.map(p => {
           const ps = p.h === 0 && p.v === 0
             ? `0 0 ${p.blur}px ${p.color}, 0 0 ${p.blur * 2}px ${p.color}`

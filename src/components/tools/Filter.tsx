@@ -53,7 +53,7 @@ export default function Filter() {
 
   return (
     <div style={{ width: '100%' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 10, marginBottom: 24 }}>
+      <div className="preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 10, marginBottom: 24 }}>
         {PRESETS.map(p => (
           <button key={p.name} onClick={() => setS({ blur: p.blur, brightness: p.brightness, contrast: p.contrast, grayscale: p.grayscale, hueRotate: p.hueRotate, opacity: p.opacity, saturate: p.saturate, sepia: p.sepia })}
             style={{ padding: '10px 8px', border: '1px solid #232330', borderRadius: 10, background: '#13131a', cursor: 'pointer', color: '#e6e6ee', font: '600 11px/1 Inter' }}>

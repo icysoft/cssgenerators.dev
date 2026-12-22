@@ -74,8 +74,15 @@ const INDEXNOW_KEY = '07e1e549a5a853968ba4c48dfe1342101ced6f583a69ba814cbb7344b3
     .seo-content p { font: 400 15px/1.65 Inter; color: #9b9bab; margin: 0 0 14px; }
     .seo-content code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #1a1a24; padding: 2px 6px; border-radius: 4px; color: #a5b4fc; }
     @media (max-width: 768px) {
-      .tool-cols { flex-direction: column !important; }
+      .tool-cols { flex-direction: column !important; align-items: stretch !important; }
       .tool-controls { width: 100% !important; }
+      .site-header { flex-wrap: wrap; gap: 14px; padding: 14px 16px !important; }
+      .site-header-left { display: contents !important; }
+      .site-header .wide-only { display: none; }
+      .site-nav { order: 1; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     }
   </style>
 </head>
