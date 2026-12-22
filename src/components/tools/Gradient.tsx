@@ -40,9 +40,17 @@ export default function Gradient() {
   const updateStop = (id: number, key: 'color' | 'pos', val: string | number) =>
     setStops(prev => prev.map(s => s.id === id ? { ...s, [key]: val } : s));
 
+  // The new stop goes in the middle of the widest gap. CSS never lets a stop sit before the
+  // previous one, so gaps are measured on the positions the browser actually uses.
   const addStop = () => {
-    const mid = Math.round((stops[stops.length - 2]?.pos ?? 0 + stops[stops.length - 1]?.pos ?? 100) / 2);
-    setStops(prev => [...prev, { id: ++stopId, color: '#f472b6', pos: Math.min(mid, 99) }]);
+    const used: number[] = [];
+    for (const s of stops) used.push(Math.max(s.pos, used[used.length - 1] ?? 0));
+    let at = 1;
+    for (let i = 2; i < used.length; i++) {
+      if (used[i] - used[i - 1] > used[at] - used[at - 1]) at = i;
+    }
+    const pos = Math.round((used[at - 1] + used[at]) / 2);
+    setStops([...stops.slice(0, at), { id: ++stopId, color: '#f472b6', pos }, ...stops.slice(at)]);
   };
 
   const removeStop = (id: number) => {
